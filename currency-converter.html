@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
+	<title>Currency Converter</title>
+	<link href="./style.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+	<div class="page-container">
+		<div class="page-header">
+			<div class="page-title-group">
+				<button class="back-button" onclick="window.location.href='index.html'">← Back</button>
+				<h1>Currency Converter</h1>
+			</div>
+			<div class="theme-switcher">
+				<label for="themeSelect">Theme</label>
+				<select id="themeSelect" class="theme-select">
+					<option value="default">Default</option>
+					<option value="dark">Black</option>
+					<option value="light">White</option>
+				</select>
+			</div>
+		</div>
+		
+		<div class="currency-converter-container">
+			<div class="currency-converter">
+				<div class="converter-card">
+					<div class="conversion-header">
+						<h2>Convert Currency</h2>
+						<div class="rate-info" id="rateInfo" style="display: none;">
+							<span id="rateText"></span>
+						</div>
+					</div>
+					
+					<div class="conversion-inputs">
+						<div class="input-group-currency">
+							<div class="currency-selector">
+								<label>From</label>
+								<select id="fromCurrency" class="currency-select">
+									<option value="USD">USD - US Dollar</option>
+									<option value="EUR">EUR - Euro</option>
+									<option value="GBP">GBP - British Pound</option>
+									<option value="JPY">JPY - Japanese Yen</option>
+									<option value="AUD">AUD - Australian Dollar</option>
+									<option value="CAD">CAD - Canadian Dollar</option>
+									<option value="CHF">CHF - Swiss Franc</option>
+									<option value="CNY">CNY - Chinese Yuan</option>
+									<option value="INR">INR - Indian Rupee</option>
+									<option value="KRW">KRW - South Korean Won</option>
+									<option value="SGD">SGD - Singapore Dollar</option>
+									<option value="HKD">HKD - Hong Kong Dollar</option>
+									<option value="NZD">NZD - New Zealand Dollar</option>
+									<option value="MXN">MXN - Mexican Peso</option>
+									<option value="BRL">BRL - Brazilian Real</option>
+									<option value="ZAR">ZAR - South African Rand</option>
+									<option value="RUB">RUB - Russian Ruble</option>
+									<option value="TRY">TRY - Turkish Lira</option>
+									<option value="AED">AED - UAE Dirham</option>
+									<option value="SAR">SAR - Saudi Riyal</option>
+								</select>
+							</div>
+							<div class="amount-input">
+								<input type="number" id="fromAmount" class="amount-field" placeholder="0.00" value="1" min="0" step="0.01">
+							</div>
+						</div>
+						
+						<div class="swap-button-container">
+							<button id="swapButton" class="swap-button" title="Swap Currencies">
+								<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+									<path d="M7 16V4M7 4L3 8M7 4L11 8M17 8V20M17 20L21 16M17 20L13 16"/>
+								</svg>
+							</button>
+						</div>
+						
+						<div class="input-group-currency">
+							<div class="currency-selector">
+								<label>To</label>
+								<select id="toCurrency" class="currency-select">
+									<option value="EUR">EUR - Euro</option>
+									<option value="USD">USD - US Dollar</option>
+									<option value="GBP">GBP - British Pound</option>
+									<option value="JPY">JPY - Japanese Yen</option>
+									<option value="AUD">AUD - Australian Dollar</option>
+									<option value="CAD">CAD - Canadian Dollar</option>
+									<option value="CHF">CHF - Swiss Franc</option>
+									<option value="CNY">CNY - Chinese Yuan</option>
+									<option value="INR">INR - Indian Rupee</option>
+									<option value="KRW">KRW - South Korean Won</option>
+									<option value="SGD">SGD - Singapore Dollar</option>
+									<option value="HKD">HKD - Hong Kong Dollar</option>
+									<option value="NZD">NZD - New Zealand Dollar</option>
+									<option value="MXN">MXN - Mexican Peso</option>
+									<option value="BRL">BRL - Brazilian Real</option>
+									<option value="ZAR">ZAR - South African Rand</option>
+									<option value="RUB">RUB - Russian Ruble</option>
+									<option value="TRY">TRY - Turkish Lira</option>
+									<option value="AED">AED - UAE Dirham</option>
+									<option value="SAR">SAR - Saudi Riyal</option>
+								</select>
+							</div>
+							<div class="amount-input">
+								<input type="number" id="toAmount" class="amount-field" placeholder="0.00" readonly>
+							</div>
+						</div>
+					</div>
+					
+					<div class="converter-actions">
+						<button id="convertButton" class="convert-button">Convert</button>
+						<button id="clearButton" class="clear-currency-button">Clear</button>
+					</div>
+					
+					<div class="conversion-result" id="conversionResult" style="display: none;">
+						<div class="result-card">
+							<div class="result-main">
+								<span class="result-amount" id="resultAmount">0.00</span>
+								<span class="result-currency" id="resultCurrency">USD</span>
+							</div>
+							<div class="result-details">
+								<div class="result-item">
+									<span class="result-label">Exchange Rate:</span>
+									<span class="result-value" id="resultRate">1.0000</span>
+								</div>
+								<div class="result-item">
+									<span class="result-label">Last Updated:</span>
+									<span class="result-value" id="lastUpdated">-</span>
+								</div>
+							</div>
+						</div>
+					</div>
+					
+					<div class="loading-spinner" id="loadingSpinner" style="display: none;">
+						<div class="spinner"></div>
+						<p>Fetching exchange rates...</p>
+					</div>
+					
+					<div class="error-message" id="errorMessage" style="display: none;"></div>
+				</div>
+			</div>
+		</div>
+		<div class="scroll-indicator-right">
+			<div class="scroll-icon">
+				<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<path d="M12 5v14m0 0l7-7m-7 7l-7-7"/>
+				</svg>
+			</div>
+			<span class="scroll-text">Scroll</span>
+		</div>
+	</div>
+
+	<script src="./theme.js"></script>
+	<script src="./currency-converter.js"></script>
+</body>
+</html>
+
+
+
+

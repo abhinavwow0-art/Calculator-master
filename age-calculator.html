@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
+	<title>Age Calculator</title>
+	<link href="./style.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+	<div class="page-container">
+		<div class="page-header">
+			<div class="page-title-group">
+				<button class="back-button" onclick="window.location.href='index.html'">← Back</button>
+				<h1>Age Calculator</h1>
+			</div>
+			<div class="theme-switcher">
+				<label for="themeSelect">Theme</label>
+				<select id="themeSelect" class="theme-select">
+					<option value="default">Default</option>
+					<option value="dark">Black</option>
+					<option value="light">White</option>
+				</select>
+			</div>
+		</div>
+		
+		<div class="age-calculator-container">
+			<div class="age-calculator">
+				<div class="age-input-section">
+					<div class="input-group">
+						<label for="birthDate">Birth Date</label>
+						<input type="date" id="birthDate" class="date-input">
+					</div>
+					
+					<div class="input-group">
+						<label for="birthTime">Birth Time (Optional)</label>
+						<input type="time" id="birthTime" class="time-input">
+					</div>
+					
+					<button id="calculateAge" class="calculate-button">Calculate Age</button>
+				</div>
+				
+				<div id="ageResult" class="age-result" style="display: none;">
+					<div class="result-header">
+						<h2>Your Age</h2>
+					</div>
+					
+					<div class="age-display">
+						<div class="age-unit">
+							<div class="age-value" id="years">0</div>
+							<div class="age-label">Years</div>
+						</div>
+						<div class="age-unit">
+							<div class="age-value" id="months">0</div>
+							<div class="age-label">Months</div>
+						</div>
+						<div class="age-unit">
+							<div class="age-value" id="days">0</div>
+							<div class="age-label">Days</div>
+						</div>
+						<div class="age-unit">
+							<div class="age-value" id="hours">0</div>
+							<div class="age-label">Hours</div>
+						</div>
+						<div class="age-unit">
+							<div class="age-value" id="minutes">0</div>
+							<div class="age-label">Minutes</div>
+						</div>
+						<div class="age-unit">
+							<div class="age-value" id="seconds">0</div>
+							<div class="age-label">Seconds</div>
+						</div>
+					</div>
+					
+					<div class="detailed-info">
+						<div class="info-item">
+							<span class="info-label">Total Days:</span>
+							<span class="info-value" id="totalDays">0</span>
+						</div>
+						<div class="info-item">
+							<span class="info-label">Total Hours:</span>
+							<span class="info-value" id="totalHours">0</span>
+						</div>
+						<div class="info-item">
+							<span class="info-label">Total Minutes:</span>
+							<span class="info-value" id="totalMinutes">0</span>
+						</div>
+						<div class="info-item">
+							<span class="info-label">Total Seconds:</span>
+							<span class="info-value" id="totalSeconds">0</span>
+						</div>
+						<div class="info-item">
+							<span class="info-label">Next Birthday:</span>
+							<span class="info-value" id="nextBirthday">-</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="scroll-indicator-right">
+			<div class="scroll-icon">
+				<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<path d="M12 5v14m0 0l7-7m-7 7l-7-7"/>
+				</svg>
+			</div>
+			<span class="scroll-text">Scroll</span>
+		</div>
+	</div>
+
+	<script src="./theme.js"></script>
+	<script src="./age-calculator.js"></script>
+</body>
+</html>
+
+
+

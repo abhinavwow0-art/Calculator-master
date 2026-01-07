@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
+	<title>Calculator</title>
+	<link href="./style.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+	<div class="page-container">
+		<div class="page-header">
+			<div class="page-title-group">
+				<button class="back-button" onclick="window.location.href='index.html'">← Back</button>
+				<h1>Calculator</h1>
+			</div>
+			<div class="theme-switcher">
+				<label for="themeSelect">Theme</label>
+				<select id="themeSelect" class="theme-select">
+					<option value="default">Default</option>
+					<option value="dark">Black</option>
+					<option value="light">White</option>
+				</select>
+			</div>
+		</div>
+		
+		<div class="calculator-container">
+			<div id="calculator" class="calculator">
+				<div class="display-container">
+					<div id="operation" class="operation"></div>
+					<div id="viewer" class="viewer">0</div>
+				</div>
+
+				<div class="button-row">
+					<button id="clear" class="btn function">AC</button>
+					<button data-ops="plus-minus" class="btn function">+/-</button>
+					<button data-ops="percent" class="btn function">%</button>
+					<button data-ops="divided by" class="btn operator">÷</button>
+				</div>
+				<div class="button-row">
+					<button data-ops="square" class="btn function">x²</button>
+					<button data-ops="square root" class="btn function">√</button>
+					<button data-ops="power" class="btn function">xʸ</button>
+					<button data-ops="times" class="btn operator">×</button>
+				</div>
+				<div class="button-row">
+					<button class="btn number" data-num="7">7</button>
+					<button class="btn number" data-num="8">8</button>
+					<button class="btn number" data-num="9">9</button>
+					<button data-ops="minus" class="btn operator">−</button>
+				</div>
+				<div class="button-row">
+					<button class="btn number" data-num="4">4</button>
+					<button class="btn number" data-num="5">5</button>
+					<button class="btn number" data-num="6">6</button>
+					<button data-ops="plus" class="btn operator">+</button>
+				</div>
+				<div class="button-row">
+					<button class="btn number" data-num="1">1</button>
+					<button class="btn number" data-num="2">2</button>
+					<button class="btn number" data-num="3">3</button>
+					<button id="equals" class="btn operator equals" data-result="">=</button>
+				</div>
+				<div class="button-row">
+					<button class="btn number zero" data-num="0">0</button>
+					<button class="btn number" data-num=".">.</button>
+					<button data-ops="sin" class="btn function">sin</button>
+					<button data-ops="cos" class="btn function">cos</button>
+				</div>
+				<div class="button-row">
+					<button data-ops="tan" class="btn function">tan</button>
+					<button data-ops="cube" class="btn function">x³</button>
+					<button id="reset" class="btn function reset">Reset</button>
+					<button class="btn function" style="visibility: hidden;">&nbsp;</button>
+				</div>
+			</div>
+		</div>
+		<div class="scroll-indicator-right">
+			<div class="scroll-icon">
+				<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<path d="M12 5v14m0 0l7-7m-7 7l-7-7"/>
+				</svg>
+			</div>
+			<span class="scroll-text">Scroll</span>
+		</div>
+	</div>
+
+	<script src="./theme.js"></script>
+	<script src="./script.js"></script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
+	<title>Calculator Hub</title>
+	<link href="./style.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+	<div class="landing-container">
+		<div class="landing-content">
+			<div class="landing-top">
+				<div class="theme-switcher">
+					<label for="themeSelect">Theme</label>
+					<select id="themeSelect" class="theme-select">
+						<option value="default">Default</option>
+						<option value="dark">Black</option>
+						<option value="light">White</option>
+					</select>
+				</div>
+			</div>
+			<h1 class="landing-title">Calculator Hub</h1>
+			<p class="landing-subtitle">select your prefrence</p>
+			
+			<div class="options-grid">
+				<div class="option-card" onclick="window.location.href='calculator.html'">
+					<div class="card-icon">🧮</div>
+					<h2>Calculator</h2>
+					<p>Standard calculator with basic and advanced mathematical operations</p>
+					<button class="card-button">Open Calculator</button>
+				</div>
+				
+				<div class="option-card" onclick="window.location.href='age-calculator.html'">
+					<div class="card-icon">📅</div>
+					<h2>Age Calculator</h2>
+					<p>Calculate your exact age with precise date and time</p>
+					<button class="card-button">Open Age Calculator</button>
+				</div>
+				
+				<div class="option-card" onclick="window.location.href='currency-converter.html'">
+					<div class="card-icon">💱</div>
+					<h2>Currency Converter</h2>
+					<p>Convert any currency to any other currency with live exchange rates</p>
+					<button class="card-button">Open Currency Converter</button>
+				</div>
+				
+				<div class="option-card" onclick="window.location.href='number-system-converter.html'">
+					<div class="card-icon">🔢</div>
+					<h2>Number System Converter</h2>
+					<p>Convert between Binary, Decimal, Octal, and Hexadecimal number systems</p>
+					<button class="card-button">Open Number Converter</button>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="scroll-indicator-right">
+		<div class="scroll-icon">
+			<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M12 5v14m0 0l7-7m-7 7l-7-7"/>
+			</svg>
+		</div>
+		<span class="scroll-text">Scroll</span>
+	</div>
+	<script src="./theme.js"></script>
+</body>
+</html>
